@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tycoon Telecoms</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      margin: 0;
+    }
+
+    header {
+      background: black;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    .container {
+      padding: 15px;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .phone-box {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .phone-box img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: block;
+      background: black;
+      color: white;
+      padding: 6px;
+      margin-top: 5px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .box {
+      background: white;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: black;
+      color: white;
+      border: none;
+      margin-top: 10px;
+    }
+
+    #loading {
+      display: none;
+      color: green;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>📱 Tycoon Telecoms</header>
+
+<div class="container">
+
+<h3>Available Phones</h3>
+
+<div class="phone-grid">
+
+<div class="phone-box">
+<img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-xr-new.jpg">
+<h4>iPhone XR</h4>
+<p>Neatly used • 5 available</p>
+<p class="price">₦210,000</p>
+<a href="https://wa.me/2347064166416?text=I%20want%20iPhone%20XR" class="btn">Reserve</a>
+</div>
+
+<div class="phone-box">
+<img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11.jpg">
+<h4>iPhone 11</h4>
+<p>Clean • 4 available</p>
+<p class="price">₦260,000</p>
+<a href="https://wa.me/2347064166416?text=I%20want%20iPhone%2011" class="btn">Reserve</a>
+</div>
+
+<div class="phone-box">
+<img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12.jpg">
+<h4>iPhone 12</h4>
+<p>Clean • 4 available</p>
+<p class="price">₦250,000</p>
+<a href="https://wa.me/2347064166416?text=I%20want%20iPhone%2012" class="btn">Reserve</a>
+</div>
+
+<div class="phone-box">
+<img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg">
+<h4>iPhone 13</h4>
+<p>Neat • 3 available</p>
+<p class="price">₦350,000</p>
+<a href="https://wa.me/2347064166416?text=I%20want%20iPhone%2013" class="btn">Reserve</a>
+</div>
+
+<div class="phone-box">
+<img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg">
+<h4>iPhone 14</h4>
+<p>Clean • 2 available</p>
+<p class="price">₦450,000</p>
+<a href="https://wa.me/2347064166416?text=I%20want%20iPhone%2014" class="btn">Reserve</a>
+</div>
+
+<div class="phone-box">
+<img src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro.jpg">
+<h4>iPhone 14 Pro</h4>
+<p>Premium • Available</p>
+<p class="price">₦700,000</p>
+<a href="https://wa.me/2347064166416?text=I%20want%20iPhone%2014%20Pro" class="btn">Reserve</a>
+</div>
+
+</div>
+
+<!-- SWAP -->
+
+<div class="box">
+<h3>🔁 Swap Your Phone</h3>
+
+<input type="text" id="name" placeholder="Your name">
+<input type="text" id="want" placeholder="Phone you want">
+<input type="text" id="have" placeholder="Your current phone">
+
+<button onclick="swap()">Get Swap Value</button>
+</div>
+
+<!-- REPAIR -->
+
+<div class="box">
+<h3>🛠 Repair Your Phone</h3>
+
+<input type="text" id="issue" placeholder="What is wrong with your phone?">
+
+<button onclick="repair()">Find Expert</button>
+
+<p id="loading">🔍 Searching for available expert...</p>
+
+</div>
+
+</div>
+
+<script>
+function swap() {
+  var name = document.getElementById("name").value;
+  var want = document.getElementById("want").value;
+  var have = document.getElementById("have").value;
+
+  var msg = "Hello, my name is " + name + ". I want " + want + " and I have " + have;
+
+  window.open("https://wa.me/2347064166416?text=" + encodeURIComponent(msg));
+}
+
+function repair() {
+  var issue = document.getElementById("issue").value;
+
+  document.getElementById("loading").style.display = "block";
+
+  setTimeout(function() {
+    var msg = "Hello, I need phone repair. Issue: " + issue;
+    window.open("https://wa.me/2347064166416?text=" + encodeURIComponent(msg));
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
